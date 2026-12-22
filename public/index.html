@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fotoğraflarım</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet"><link href="/style.css" rel="stylesheet"></head><body>
+<header><div class="wrap row">
+  <div class="row"><h1>Fotoğraflarım</h1><span id="count"></span></div>
+  <div class="row"><button id="up" class="primary">Fotoğraf Yükle</button><button id="out">Çıkış</button></div>
+</div></header>
+<main class="wrap">
+  <button id="drop">Fotoğrafları buraya sürükleyin veya seçmek için tıklayın</button>
+  <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+  <p id="msg" role="status"></p>
+  <div id="grid"></div>
+</main>
+<dialog id="modal">
+  <strong id="title"></strong> <span id="meta"></span>
+  <img id="big" alt="">
+  <div class="row"><button id="del">Fotoğrafı Sil</button><div class="row"><a id="dl" class="btn primary">İndir</a><button id="shut">Kapat</button></div></div>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body></html>

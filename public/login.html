@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giriş</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet"><link href="/style.css" rel="stylesheet"></head><body>
+<main class="login">
+  <p>Albüm</p>
+  <form id="f">
+    <h1>Hoş Geldiniz</h1>
+    <label>Kullanıcı adı<input name="username" autocomplete="username" required></label>
+    <label>Şifre<input name="password" type="password" autocomplete="current-password" required></label>
+    <p id="err" role="alert" hidden>Giriş yapılamadı. Bilgileri kontrol edin.</p>
+    <button class="primary">Giriş Yap</button>
+  </form>
+</main>
+<script>
+f.onsubmit = async e => {
+  e.preventDefault(); err.hidden = true;
+  const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+  if (r.ok) location.href = '/'; else err.hidden = false;
+};
+</script>
+</body></html>
